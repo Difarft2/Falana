@@ -11,7 +11,7 @@ import {
   Star,
   Route,
   BarChart3,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { apiRequest, ApiClientError } from '~/composables/useApi'
 import { usePreviewStore } from '~/composables/usePreviewStore'
 import type { AdapterType, AIProvider, ProviderTestResult } from '~/types/api'

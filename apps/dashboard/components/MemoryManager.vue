@@ -10,7 +10,7 @@ import {
   AlertCircle,
   BookOpen,
   FileText,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { apiRequest, ApiClientError, formatTimestampId } from '~/composables/useApi'
 import { usePreviewStore } from '~/composables/usePreviewStore'
 import type {

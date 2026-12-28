@@ -2,7 +2,7 @@ name: fala-dev
 
 services:
   postgres:
-    image: postgres:16.16-alpine
+    image: postgres:18.7-alpine
     container_name: fala-dev-postgres
     restart: on-failure:5
     mem_limit: 512m
@@ -19,7 +19,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-fala_dev_user}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     volumes:
-      - fala_dev_postgres_data:/var/lib/postgresql/data
+      - fala_dev_postgres_data:/var/lib/postgresql
     networks:
       - fala_internal
     healthcheck:

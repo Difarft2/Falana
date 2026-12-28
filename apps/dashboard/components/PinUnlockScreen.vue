@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Lock, AlertCircle, Clock, ArrowRight } from 'lucide-vue-next'
+import { Lock, AlertCircle, Clock, ArrowRight } from '@lucide/vue'
 import { apiRequest, ApiClientError } from '~/composables/useApi'
 
 const emit = defineEmits<{
