@@ -1,6 +1,8 @@
 # FALA Web Dashboard (`apps/dashboard`)
 
-Frontend Web Dashboard resmi **FALA** menggunakan **Nuxt 3 + Vue 3 + TypeScript + Tailwind CSS 4** dalam mode **Static SPA (`ssr: false`, `nuxt generate`)**.
+Frontend Web Dashboard resmi **FALA** menggunakan **Nuxt 4 + Vue 3 + TypeScript + Tailwind CSS 4** dalam mode **Static SPA (`ssr: false`, `nuxt generate`)**.
+
+Toolchain yang dipakai: **Node.js 26 LTS**, **pnpm 12.31.0**, dan lockfile pnpm yang wajib dipasang dengan mode frozen.
 
 ## Arsitektur Static-Only (D-026)
 
@@ -19,7 +21,7 @@ Frontend Web Dashboard resmi **FALA** menggunakan **Nuxt 3 + Vue 3 + TypeScript 
 
 ```bash
 cd apps/dashboard
-pnpm install
+pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm generate
 ```

@@ -1,6 +1,8 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
+  // Keep the existing flat Nuxt source layout during the Nuxt 4 upgrade.
+  srcDir: '.',
   ssr: false,
   compatibilityDate: '2025-03-01',
   devtools: { enabled: false },

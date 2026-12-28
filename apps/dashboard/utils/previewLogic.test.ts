@@ -181,10 +181,10 @@ test('applyEmergencyStopState pauses running agents and cancels queued/running t
   const result = applyEmergencyStopState(agents, tasks)
   assert.equal(result.haltedAgents, 1)
   assert.equal(result.haltedTasks, 1)
-  assert.equal(result.agents[0].status, 'paused')
-  assert.equal(result.agents[1].status, 'archived')
-  assert.equal(result.tasks[0].status, 'cancelled')
-  assert.equal(result.tasks[1].status, 'completed')
+  assert.equal(result.agents[0]?.status, 'paused')
+  assert.equal(result.agents[1]?.status, 'archived')
+  assert.equal(result.tasks[0]?.status, 'cancelled')
+  assert.equal(result.tasks[1]?.status, 'completed')
 })
 
 test('validateExpressionKeyClient and validateAdaptiveModeKeyClient enforce format rules', () => {

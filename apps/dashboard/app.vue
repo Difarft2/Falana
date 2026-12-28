@@ -20,7 +20,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   RotateCcw,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { apiRequest, ApiClientError, registerUnauthorizedHandler } from '~/composables/useApi'
 import { usePreviewStore } from '~/composables/usePreviewStore'
 import { useTheme } from '~/composables/useTheme'

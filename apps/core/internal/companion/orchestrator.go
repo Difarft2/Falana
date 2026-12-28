@@ -23,13 +23,13 @@ type Event struct {
 
 // ContextSnapshot is assembled by the Context Manager from explicitly permitted sources.
 type ContextSnapshot struct {
-	Event             Event
-	ActivityID        string
-	ActivityTitle     string
-	ConversationID    string
+	Event              Event
+	ActivityID         string
+	ActivityTitle      string
+	ConversationID     string
 	RecentConversation []MessageContext
-	Memories          []MemoryContext
-	TrustNotes        []string
+	Memories           []MemoryContext
+	TrustNotes         []string
 }
 
 // MessageContext is a bounded conversation excerpt. Implementations must redact secrets.

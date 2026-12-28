@@ -11,7 +11,7 @@ import {
   Star,
   Route,
   BarChart3,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { apiRequest, ApiClientError } from '~/composables/useApi'
 import { usePreviewStore } from '~/composables/usePreviewStore'
 import type { AdapterType, AIProvider, ProviderTestResult } from '~/types/api'
@@ -531,19 +531,19 @@ onMounted(() => {
             v-if="testResults[p.id]"
             class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs border"
             :class="
-              testResults[p.id].ok
+              testResults[p.id]?.ok
                 ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300'
                 : 'bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-900 text-red-800 dark:text-red-300'
             "
           >
-            <CheckCircle2 v-if="testResults[p.id].ok" class="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <CheckCircle2 v-if="testResults[p.id]?.ok" class="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
             <XCircle v-else class="w-4 h-4 shrink-0 text-red-600 dark:text-red-400" />
-            <span v-if="testResults[p.id].ok">
+            <span v-if="testResults[p.id]?.ok">
               Koneksi berhasil · latensi
-              <span class="font-mono tabular-nums font-medium">{{ testResults[p.id].latency_ms }} ms</span>
+              <span class="font-mono tabular-nums font-medium">{{ testResults[p.id]?.latency_ms ?? 0 }} ms</span>
             </span>
             <span v-else>
-              Koneksi gagal ({{ testResults[p.id].latency_ms }} ms): {{ testResults[p.id].error || 'Kesalahan tidak diketahui' }}
+              Koneksi gagal ({{ testResults[p.id]?.latency_ms ?? 0 }} ms): {{ testResults[p.id]?.error || 'Kesalahan tidak diketahui' }}
             </span>
           </div>
         </li>

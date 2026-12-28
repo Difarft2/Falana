@@ -9,7 +9,7 @@ import {
   CheckCircle2,
   ShieldCheck,
   Clock,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { apiRequest, ApiClientError, formatTimestampId } from '~/composables/useApi'
 import { usePreviewStore } from '~/composables/usePreviewStore'
 import type { TaskItem, TasksListResponse, TaskStatus } from '~/types/api'

@@ -15,7 +15,7 @@ import {
   Search,
   BookOpen,
   Paperclip,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { apiRequest, ApiClientError, formatTimestampId } from '~/composables/useApi'
 import { usePreviewStore } from '~/composables/usePreviewStore'
 import type {
@@ -124,8 +124,9 @@ const activeContextMemories = computed<MemoryItem[]>(() => {
 const latestReferencedMemoryIds = computed<Set<string>>(() => {
   const list = activeMessages.value
   for (let i = list.length - 1; i >= 0; i -= 1) {
-    if (list[i].role === 'assistant' && list[i].referenced_memory_ids?.length) {
-      return new Set(list[i].referenced_memory_ids)
+    const message = list[i]
+    if (message?.role === 'assistant' && message.referenced_memory_ids?.length) {
+      return new Set(message.referenced_memory_ids)
     }
   }
   return new Set()
@@ -180,10 +181,11 @@ async function loadConversations(preserveSelection = true): Promise<void> {
       syncOverrideFields()
       return
     }
-    if (conversations.value.length > 0) {
-      activeConversationId.value = conversations.value[0].id
+    const firstConversation = conversations.value[0]
+    if (firstConversation) {
+      activeConversationId.value = firstConversation.id
       syncOverrideFields()
-      await loadMessages(conversations.value[0].id)
+      await loadMessages(firstConversation.id)
     } else {
       activeConversationId.value = null
       messages.value = []

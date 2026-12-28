@@ -20,7 +20,7 @@ import {
   HeartHandshake,
   BellRing,
   Wand2,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { apiRequest, ApiClientError, formatTimestampId } from '~/composables/useApi'
 import { usePreviewStore } from '~/composables/usePreviewStore'
 import {
@@ -115,8 +115,7 @@ const coreIdentityChanged = computed(
 )
 
 const previewBadgeExpression = computed<ExpressionConfig | null>(() => {
-  if (formExpressions.value.length > 0) return formExpressions.value[0]
-  return null
+  return formExpressions.value[0] ?? null
 })
 
 function clearNotices(): void {

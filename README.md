@@ -1,7 +1,7 @@
 # FALA — Monorepo (`Wave 1` – `Wave 2A`)
 
 Implementation for **FALA (Personal AI Companion — Single-Owner Homelab Ecosystem)**:
-- **Wave 1 (`TASK-001` – `TASK-004`):** 4-container Docker Compose DEV within `D-026` limits (`64m/128m/512m/512m`), PostgreSQL 16 baseline (`000001`) with `memories.search_tsv` FTS + GIN index, Argon2id PIN auth + 5x/15m lockout + revocable `HttpOnly; SameSite=Strict` sessions, AES-256-GCM BYOK providers (`api_key_last4`), Python AI Runtime (`openai_compatible` & `gemini_native` via `x-goog-api-key`, zero PG drivers), fail-open memory extraction, Memory CRUD/FTS, and static Nuxt 3 Web Dashboard served by Nginx.
+- **Wave 1 (`TASK-001` – `TASK-004`):** 4-container Docker Compose DEV within `D-026` limits (`64m/128m/512m/512m`), PostgreSQL 18 baseline (`000001`) with `memories.search_tsv` FTS + GIN index, Argon2id PIN auth + 5x/15m lockout + revocable `HttpOnly; SameSite=Strict` sessions, AES-256-GCM BYOK providers (`api_key_last4`), Python AI Runtime (`openai_compatible` & `gemini_native` via `x-goog-api-key`, zero PG drivers), fail-open memory extraction, Memory CRUD/FTS, and static Nuxt 4 Web Dashboard served by Nginx.
 - **Wave 1.5 (`TASK-005` – `TASK-006`):** Light/Dark themes (`fala_theme` only), migration `000002` (`personality_versions` with append-only rollback & `messages.expression`), AI Modules Inspector, Prompt Preview, `/api/v1/overview`, Emergency Stop (`HTTP 503`), and gated `FALA_DEV_BYPASS_AUTH` (blocked in staging/production or when `FALA_COOKIE_SECURE=true`).
 - **Wave 2A (`TASK-007`):** Migration `000003` implementing **FALA-CBS-001** 6-Layer Personality System (Layer 1 Protected Core Identity, Layer 2 Character, Layer 3 9 official expressions, Layer 4 Relationship Context, Layer 5 Adaptive Modes, Layer 6 Option B Evolution Proposals rejecting `core_identity`), Companion Behavior Core (Activity Contexts, §8.2 Context Events `verified`/`inferred`/`unknown`, Deterministic 13-Stage Adaptive Initiative Engine), canonical 8-block Prompt Assembler, unified Emergency Stop, and live `/api/v1/*` + PostgreSQL wiring for all 11 Dashboard modules (with external Wave 2B/3+ executors honestly gated).
 
@@ -14,9 +14,9 @@ Implementation for **FALA (Personal AI Companion — Single-Owner Homelab Ecosys
 │   │   ├── cmd/server/     # FALA Core HTTP API server
 │   │   ├── cmd/hashpin/    # Standalone Argon2id PIN hash generator CLI
 │   │   ├── internal/       # config, security, personality, companion, prompt, db/sqlc, store, httpapi, airuntime
-│   │   └── migrations/     # Unified PostgreSQL 16 SQL migrations (000001, 000002, 000003)
-│   ├── ai-runtime/         # Python 3.12+ + FastAPI + Uvicorn (stateless internal executor; zero PG drivers)
-│   └── dashboard/          # Nuxt 3 + Vue 3 + TypeScript static SPA (`nuxt generate` -> `.output/public`)
+│   │   └── migrations/     # Unified PostgreSQL 18 SQL migrations (000001, 000002, 000003)
+│   ├── ai-runtime/         # Python 3.15+ + FastAPI + Uvicorn (stateless internal executor; zero PG drivers)
+│   └── dashboard/          # Nuxt 4 + Vue 3 + TypeScript static SPA (`nuxt generate` -> `.output/public`)
 ├── docs/
 │   └── PERSONALITY_SPEC.example.md  # Structural empty template (zero invented persona traits)
 ├── infrastructure/
@@ -61,10 +61,10 @@ printf '%s\n' '<YOUR_MIN_6_CHAR_PIN>' | go -C apps/core run ./cmd/hashpin
 
 > **Important (Docker Compose escaping):** Wrap `FALA_OWNER_PIN_HASH` in **single quotes** inside `.env` (e.g. `FALA_OWNER_PIN_HASH='$argon2id$v=19$m=19456,t=3,p=1$...'`) so Docker Compose does not interpolate `$argon2id`, `$v`, or `$m`.
 
-### 2. Build the static Nuxt 3 Web Dashboard
+### 2. Build the static Nuxt 4 Web Dashboard
 
 ```bash
-pnpm --dir apps/dashboard install
+pnpm --dir apps/dashboard install --frozen-lockfile
 pnpm --dir apps/dashboard typecheck
 pnpm --dir apps/dashboard generate
 ```
@@ -77,7 +77,7 @@ This generates `apps/dashboard/.output/public/`, which Nginx mounts read-only.
 docker compose --env-file .env -f infrastructure/compose/docker-compose.dev.yml up --build -d
 ```
 
-### 4. Run PostgreSQL 16 migrations
+### 4. Run PostgreSQL 18 migrations
 
 ```bash
 set -a && source .env && set +a
@@ -114,7 +114,7 @@ go -C apps/core build ./cmd/server ./cmd/hashpin
 
 ```bash
 cd apps/ai-runtime
-python3.12 -m venv .venv
+python3.15 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
 ruff check .
@@ -126,7 +126,7 @@ pytest -v
 
 ```bash
 cd apps/dashboard
-pnpm install
+pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm generate
 ```
