@@ -1,0 +1,6 @@
+{
+  "name": "FALA — Phase 1 Foundation",
+  "description": "Wave 1 monorepo foundation for FALA (Go Core, Python AI Runtime, PostgreSQL 16 baseline, Nginx reverse proxy, and Docker Compose DEV) for TASK-001.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

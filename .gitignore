@@ -1,0 +1,51 @@
+# Node / Dashboard dependencies & build outputs
+node_modules/
+apps/dashboard/node_modules/
+build/
+dist/
+.nuxt/
+apps/dashboard/.nuxt/
+.output/
+apps/dashboard/.output/
+coverage/
+
+# Environment & secrets (never commit real .env files or private specs)
+.env
+.env.*
+!.env.example
+docs/PERSONALITY_SPEC.md
+
+# Go Core binaries & build artifacts
+apps/core/bin/
+fala-core
+fala-hashpin
+hashpin
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Python AI Runtime
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS, editors & logs
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+
+# Tooling artifacts
+.playwright-cli/

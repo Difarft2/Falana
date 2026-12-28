@@ -1,0 +1,24 @@
+{
+  "name": "fala-dashboard",
+  "version": "0.4.0-dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --port 3001",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt prepare && nuxi typecheck"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "4.1.4",
+    "lucide-vue-next": "0.487.0",
+    "nuxt": "3.16.2",
+    "tailwindcss": "4.1.4",
+    "vue": "3.5.13",
+    "vue-router": "4.5.0"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "vue-tsc": "2.2.8"
+  }
+}
