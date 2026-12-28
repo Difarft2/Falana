@@ -2,6 +2,8 @@
 
 Frontend Web Dashboard resmi **FALA** menggunakan **Nuxt 4 + Vue 3 + TypeScript + Tailwind CSS 4** dalam mode **Static SPA (`ssr: false`, `nuxt generate`)**.
 
+Toolchain yang dipakai: **Node.js 26 LTS**, **pnpm 12.31.0**, dan lockfile pnpm yang wajib dipasang dengan mode frozen.
+
 ## Arsitektur Static-Only (D-026)
 
 - Tidak ada container Node.js SSR di `docker-compose.dev.yml` (tetap 4 container: `nginx`, `fala-core`, `fala-ai-runtime`, `postgres`).
