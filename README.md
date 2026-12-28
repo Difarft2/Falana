@@ -14,7 +14,7 @@ Implementation for **FALA (Personal AI Companion — Single-Owner Homelab Ecosys
 │   │   ├── cmd/server/     # FALA Core HTTP API server
 │   │   ├── cmd/hashpin/    # Standalone Argon2id PIN hash generator CLI
 │   │   ├── internal/       # config, security, personality, companion, prompt, db/sqlc, store, httpapi, airuntime
-│   │   └── migrations/     # Unified PostgreSQL 16 SQL migrations (000001, 000002, 000003)
+│   │   └── migrations/     # Unified PostgreSQL 18 SQL migrations (000001, 000002, 000003)
 │   ├── ai-runtime/         # Python 3.15+ + FastAPI + Uvicorn (stateless internal executor; zero PG drivers)
 │   └── dashboard/          # Nuxt 4 + Vue 3 + TypeScript static SPA (`nuxt generate` -> `.output/public`)
 ├── docs/
@@ -61,7 +61,7 @@ printf '%s\n' '<YOUR_MIN_6_CHAR_PIN>' | go -C apps/core run ./cmd/hashpin
 
 > **Important (Docker Compose escaping):** Wrap `FALA_OWNER_PIN_HASH` in **single quotes** inside `.env` (e.g. `FALA_OWNER_PIN_HASH='$argon2id$v=19$m=19456,t=3,p=1$...'`) so Docker Compose does not interpolate `$argon2id`, `$v`, or `$m`.
 
-### 2. Build the static Nuxt 3 Web Dashboard
+### 2. Build the static Nuxt 4 Web Dashboard
 
 ```bash
 pnpm --dir apps/dashboard install --frozen-lockfile
@@ -126,7 +126,7 @@ pytest -v
 
 ```bash
 cd apps/dashboard
-pnpm install
+pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm generate
 ```
