@@ -1058,9 +1058,10 @@ export function usePreviewStore() {
     })
 
     const activeVer = state.value.personalityVersions.find((v) => v.is_active) ?? null
+    const firstExpression = activeVer?.expressions[0]
     const configuredExpr =
-      state.value.settings.expression_enabled && activeVer && activeVer.expressions.length > 0
-        ? validateExpressionKeyClient(activeVer.expressions[0].key)
+      state.value.settings.expression_enabled && firstExpression
+        ? validateExpressionKeyClient(firstExpression.key)
         : null
 
     const assistantMsg: ChatMessage = {
@@ -1174,12 +1175,13 @@ export function usePreviewStore() {
     supersede: boolean,
   ): void {
     const idx = state.value.memories.findIndex((m) => m.id === id)
-    if (idx === -1) return
+    const existing = state.value.memories[idx]
+    if (!existing) return
     const now = new Date().toISOString()
 
     if (supersede) {
       const { updatedOld, createdNew } = buildSupersedeRecord(
-        state.value.memories[idx],
+        existing,
         category,
         content,
         makeId('mem'),
@@ -1192,7 +1194,7 @@ export function usePreviewStore() {
       })
     } else {
       state.value.memories[idx] = {
-        ...state.value.memories[idx],
+        ...existing,
         category,
         content: content.trim(),
         verified: true,
