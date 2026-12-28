@@ -45,4 +45,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add apps/dashboard/pnpm-lock.yaml
           git commit -m "chore(dashboard): refresh pnpm lockfile"
+          git pull --rebase origin chore/modernize-runtime-2026
           git push
