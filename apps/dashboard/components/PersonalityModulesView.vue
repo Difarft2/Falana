@@ -115,8 +115,7 @@ const coreIdentityChanged = computed(
 )
 
 const previewBadgeExpression = computed<ExpressionConfig | null>(() => {
-  if (formExpressions.value.length > 0) return formExpressions.value[0]
-  return null
+  return formExpressions.value[0] ?? null
 })
 
 function clearNotices(): void {
