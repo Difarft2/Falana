@@ -6,6 +6,7 @@ on:
       - chore/modernize-runtime-2026
     paths:
       - "apps/dashboard/package.json"
+      - "apps/dashboard/pnpm-workspace.yaml"
       - "apps/dashboard/pnpm-lock.yaml"
       - ".github/workflows/refresh-dashboard-lockfile.yml"
   pull_request:
