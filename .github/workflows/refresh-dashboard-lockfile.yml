@@ -8,6 +8,14 @@ on:
       - "apps/dashboard/package.json"
       - "apps/dashboard/pnpm-lock.yaml"
       - ".github/workflows/refresh-dashboard-lockfile.yml"
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize]
+    paths:
+      - "apps/dashboard/package.json"
+      - "apps/dashboard/pnpm-lock.yaml"
+      - ".github/workflows/refresh-dashboard-lockfile.yml"
 
 permissions:
   contents: write
@@ -19,6 +27,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
+        with:
+          ref: chore/modernize-runtime-2026
 
       - name: Set up Node.js
         uses: actions/setup-node@v7.2.0
